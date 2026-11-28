@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f8f2" />
+  <meta name="description" content="Upload a plant photo and learn about it with LeafLens AI." />
+  <title>LeafLens AI — Plant Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="#" aria-label="LeafLens home"><span class="leaf">✿</span> LeafLens <span class="ai">AI</span></a>
+      <p class="tagline">A little curiosity. A greener world.</p>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PLANT EXPLORER</p>
+      <h1>Discover a plant.<br /><span>Learn something new.</span></h1>
+      <p class="sub">Upload a photo of a leaf, flower, or tree and let AI help you identify it.</p>
+    </section>
+
+    <section class="upload-card" aria-label="Plant image upload">
+      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose or drop a plant photo">
+        <div id="uploadPrompt" class="upload-prompt">
+          <div class="upload-icon">＋</div>
+          <h2>Drop a photo here</h2>
+          <p>or choose an image from your device</p>
+          <button id="chooseBtn" class="btn btn-light" type="button">Choose photo</button>
+          <button id="cameraBtn" class="text-button" type="button">📷 Take a photo</button>
+          <input id="cameraInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden />
+        </div>
+        <div id="previewWrap" class="preview-wrap" hidden>
+          <img id="preview" alt="Selected plant photo preview" />
+          <button id="removeBtn" class="remove-btn" type="button" aria-label="Remove image">×</button>
+        </div>
+      </div>
+      <p class="file-note">JPG, PNG, WEBP · Maximum 2 MB · Image is resized before analysis</p>
+      <button id="identifyBtn" class="btn btn-primary" type="button" disabled>Identify plant <span>→</span></button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="result-heading"><p class="eyebrow">AI IDENTIFICATION</p><h2 id="plantName">Plant name</h2><p id="scientificName" class="scientific"></p></div>
+      <div class="result-grid">
+        <article class="info-tile"><span class="tile-icon">🌱</span><p class="tile-label">Plant type</p><p id="plantType" class="tile-value"></p></article>
+        <article class="info-tile"><span class="tile-icon">☀️</span><p class="tile-label">Sunlight</p><p id="sunlight" class="tile-value"></p></article>
+        <article class="info-tile"><span class="tile-icon">💧</span><p class="tile-label">Water</p><p id="watering" class="tile-value"></p></article>
+        <article class="info-tile"><span class="tile-icon">🌍</span><p class="tile-label">Habitat</p><p id="habitat" class="tile-value"></p></article>
+      </div>
+      <div class="info-section"><h3>About this plant</h3><p id="description"></p></div>
+      <div class="info-section"><h3>Uses</h3><p id="uses"></p></div>
+      <div class="info-section"><h3>Fun fact</h3><p id="fact"></p></div>
+      <div class="info-section"><h3>Why it matters to nature</h3><p id="benefits"></p></div>
+      <p class="disclaimer">AI can make mistakes. Please verify plant identity before eating it or using it as medicine.</p>
+      <button id="newScanBtn" class="btn btn-light" type="button">Identify another plant</button>
+    </section>
+
+    <footer><span>Made for plant lovers</span><span>🌿</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
